@@ -1,0 +1,11 @@
+{
+  "filters": [["factory", "Factory"], ["furniture", "Furniture"], ["toy", "Toy"]],
+  "sections": [
+    { "id": "originals", "title": "RoboAssembly Suites" }
+  ],
+  "suites": [
+    { "id": "factory",   "name": "Factory Assembly",   "section": "originals", "original": true, "tags": ["factory"],   "description": "", "image": null, "tasks": null, "tests": null, "robot": null },
+    { "id": "furniture", "name": "Furniture Assembly", "section": "originals", "original": true, "tags": ["furniture"], "description": "", "image": null, "tasks": null, "tests": null, "robot": null },
+    { "id": "toy",       "name": "Toy Assembly",       "section": "originals", "original": true, "tags": ["toy"],       "description": "", "image": null, "tasks": null, "tests": null, "robot": null }
+  ]
+}
