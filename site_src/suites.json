@@ -1,0 +1,41 @@
+{
+  "_note": "One entry per suite. Fill fields as each suite is built; empty fields render as placeholders.",
+  "suites": [
+    {
+      "slug": "factory",
+      "name": "Factory",
+      "monogram": "FAC",
+      "lead": "",
+      "description": "",
+      "robot_tags": ["Two arms", "Dexterous hand"],
+      "simulator": "MuJoCo 3.4.0 (CPU)",
+      "robot": "Tianji Marvin Pro (2 x 7-DoF) + Sharpa Wave hands",
+      "agent_time": "",
+      "tasks": []
+    },
+    {
+      "slug": "furniture",
+      "name": "Furniture",
+      "monogram": "FUR",
+      "lead": "",
+      "description": "",
+      "robot_tags": [],
+      "simulator": "",
+      "robot": "",
+      "agent_time": "",
+      "tasks": []
+    },
+    {
+      "slug": "toys",
+      "name": "Toys",
+      "monogram": "TOY",
+      "lead": "",
+      "description": "",
+      "robot_tags": [],
+      "simulator": "",
+      "robot": "",
+      "agent_time": "",
+      "tasks": []
+    }
+  ]
+}
