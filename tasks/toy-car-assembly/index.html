@@ -12,11 +12,15 @@
 <div class="crumbs"><a href="../../suites/">Suites</a><span>/</span><a href="../../suites/toy/">Toy</a><span>/</span><span>Toy Car Assembly</span></div>
 <h1>Toy Car Assembly</h1>
 <p class="lede">Put the roof on the toy car and push a wheel onto each of its four axles, then let go of every part.</p>
-<div class="player">
-  <video controls muted playsinline preload="metadata" poster="../../media/toy-car-assembly/thumb.jpg">
-    <source src="../../media/toy-car-assembly/astra-02.mp4" type="video/mp4">
-  </video>
-  <span class="label">agent · gpt-6-astra (xhigh) · success · 4× speed</span>
+<div class="switch" role="tablist" aria-label="Choose a video">
+  <button class="sw" data-v="demo" aria-pressed="true">demo · oracle</button>
+  <button class="sw" data-v="astra-02" aria-pressed="false">astra-02 · xhigh</button>
+  <button class="sw" data-v="astra-03" aria-pressed="false">astra-03 · high</button>
+</div>
+<div class="player" id="player">
+  <video id="vid" controls muted playsinline preload="metadata" poster="../../media/toy-car-assembly/thumb.jpg"></video>
+  <span class="label" id="vlabel"></span>
+  <div class="vmissing" id="vmissing" hidden>Video coming soon</div>
 </div>
 <dl class="facts">
   <div class="fact"><dt>Robot</dt><dd>Tianji Marvin, two 7-joint arms, a Sharpa Wave hand on each</dd></div>
@@ -38,12 +42,35 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Run</th><th>Model · reasoning</th><th>Result</th><th>Partial</th><th>Resets</th><th>Steps (graded / total)</th><th>Time</th></tr></thead>
 <tbody>
-<tr><td>astra-02</td><td>gpt-6-astra · xhigh</td><td class="ok">Success</td><td>1.00</td><td>14</td><td>14,906 / 77,885</td><td>2 h 58 m</td></tr>
-<tr><td>astra-03</td><td>gpt-6-astra · high</td><td class="ok">Success</td><td>1.00</td><td>13</td><td>13,735 / 76,313</td><td>3 h 00 m</td></tr>
-<tr><td>astra-01</td><td>gpt-6-astra · xhigh, 1 h cutoff</td><td class="bad">Fail</td><td>0.00</td><td>0</td><td>0 / 0</td><td>1 h (cutoff)</td></tr>
+<tr data-v="astra-02"><td>astra-02</td><td>gpt-6-astra · xhigh</td><td class="ok">Success</td><td>1.00</td><td>14</td><td>14,906 / 77,885</td><td>2 h 58 m</td></tr>
+<tr data-v="astra-03"><td>astra-03</td><td>gpt-6-astra · high</td><td class="ok">Success</td><td>1.00</td><td>13</td><td>13,735 / 76,313</td><td>3 h 00 m</td></tr>
+<tr data-v="astra-01" class="novideo"><td>astra-01</td><td>gpt-6-astra · xhigh, 1 h cutoff</td><td class="bad">Fail</td><td>0.00</td><td>0</td><td>0 / 0</td><td>1 h (cutoff)</td></tr>
 </tbody></table></div>
 </main>
 <footer id="site-footer"></footer>
 <script src="../../assets/site.js"></script>
+<script>
+(function(){
+  const M="../../media/toy-car-assembly/";
+  const V={"demo":{src:M+"oracle-demo.mp4",label:"demo · scripted oracle · 2× speed"},
+           "astra-02":{src:M+"astra-02.mp4",label:"agent · gpt-6-astra (xhigh) · success · 4× speed"},
+           "astra-03":{src:M+"astra-03.mp4",label:"agent · gpt-6-astra (high) · success · 4× speed"},
+           "astra-01":{src:null,label:"agent · gpt-6-astra (xhigh, 1 h cutoff) · no actions, no video"}};
+  const vid=document.getElementById("vid"),lab=document.getElementById("vlabel"),miss=document.getElementById("vmissing");
+  function show(k,play){
+    const v=V[k]; if(!v) return;
+    document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===k)));
+    document.querySelectorAll("tr[data-v]").forEach(r=>r.classList.toggle("on",r.dataset.v===k));
+    lab.textContent=v.label; miss.hidden=true; miss.textContent=v.src?"Video coming soon":"This run sent no actions, so there is nothing to replay.";
+    if(!v.src){vid.removeAttribute("src");vid.load();miss.hidden=false;return;}
+    vid.src=v.src; if(play) vid.play().catch(()=>{});
+  }
+  vid.addEventListener("error",()=>{miss.hidden=false;});
+  document.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v,true)));
+  document.querySelectorAll("tr[data-v]").forEach(r=>r.addEventListener("click",()=>{show(r.dataset.v,true);document.getElementById("player").scrollIntoView({behavior:"smooth",block:"center"});}));
+  show("demo",false);
+})();
+</script>
+
 </body>
 </html>
