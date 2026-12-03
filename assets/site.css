@@ -94,3 +94,11 @@ tr:last-child td{border-bottom:0}
 .run-row[aria-current="true"] td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .run-row .play{display:inline-block;width:1.2em;color:var(--faint);font-size:11px}
 .run-row[aria-current="true"] .play{color:var(--accent)}
+/* demo button above the task video */
+.switch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.switch+.player{margin-top:12px}
+.sw{font:500 13px/1 var(--f-mono);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.sw:hover{color:var(--ink)}
+.sw[aria-current="true"]{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
+.sw-hint{font-size:13px;color:var(--faint)}
+.player .label:empty{display:none}
