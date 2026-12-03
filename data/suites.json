@@ -1,11 +1,67 @@
 {
-  "filters": [["factory", "Factory"], ["furniture", "Furniture"], ["toy", "Toy"]],
-  "sections": [
-    { "id": "originals", "title": "RoboAssembly Suites" }
+ "filters": [
+  [
+   "factory",
+   "Factory"
   ],
-  "suites": [
-    { "id": "factory",   "name": "Factory Assembly",   "section": "originals", "original": true, "tags": ["factory"],   "description": "", "image": null, "tasks": null, "tests": null, "robot": null },
-    { "id": "furniture", "name": "Furniture Assembly", "section": "originals", "original": true, "tags": ["furniture"], "description": "", "image": null, "tasks": null, "tests": null, "robot": null },
-    { "id": "toy",       "name": "Toy Assembly",       "section": "originals", "original": true, "tags": ["toy"],       "description": "", "image": null, "tasks": null, "tests": null, "robot": null }
+  [
+   "furniture",
+   "Furniture"
+  ],
+  [
+   "toy",
+   "Toy"
   ]
+ ],
+ "sections": [
+  {
+   "id": "originals",
+   "title": "RoboAssembly Suites"
+  }
+ ],
+ "suites": [
+  {
+   "id": "factory",
+   "name": "Factory Assembly",
+   "section": "originals",
+   "original": true,
+   "tags": [
+    "factory"
+   ],
+   "description": "",
+   "image": null,
+   "tasks": null,
+   "tests": null,
+   "robot": null
+  },
+  {
+   "id": "furniture",
+   "name": "Furniture Assembly",
+   "section": "originals",
+   "original": true,
+   "tags": [
+    "furniture"
+   ],
+   "description": "",
+   "image": null,
+   "tasks": null,
+   "tests": null,
+   "robot": null
+  },
+  {
+   "id": "toy",
+   "name": "Toy Assembly",
+   "section": "originals",
+   "original": true,
+   "tags": [
+    "toy"
+   ],
+   "description": "Toy kits built by two dexterous hands. First task: put the roof on a toy car and push four wheels onto its axles.",
+   "image": "media/toy-car-assembly/thumb.jpg",
+   "tasks": 1,
+   "tests": 1,
+   "robot": "Tianji Marvin arms with Sharpa Wave hands",
+   "href": "suites/toy/"
+  }
+ ]
 }

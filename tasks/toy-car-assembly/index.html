@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="tasks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toy Car Assembly · RoboAssembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="nav-wrap" id="site-nav"></div>
+<main>
+<div class="crumbs"><a href="../../suites/">Suites</a><span>/</span><a href="../../suites/toy/">Toy</a><span>/</span><span>Toy Car Assembly</span></div>
+<h1>Toy Car Assembly</h1>
+<p class="lede">Put the roof on the toy car and push a wheel onto each of its four axles, then let go of every part.</p>
+<div class="player">
+  <video controls muted playsinline preload="metadata" poster="../../media/toy-car-assembly/thumb.jpg">
+    <source src="../../media/toy-car-assembly/astra-02.mp4" type="video/mp4">
+  </video>
+  <span class="label">agent · gpt-6-astra (xhigh) · success · 4× speed</span>
+</div>
+<dl class="facts">
+  <div class="fact"><dt>Robot</dt><dd>Tianji Marvin, two 7-joint arms, a Sharpa Wave hand on each</dd></div>
+  <div class="fact"><dt>Observations</dt><dd>Three RGB-D cameras and the robot's own joint readings; no object poses</dd></div>
+  <div class="fact"><dt>Budget</dt><dd>20 resets, 15,000 control steps per episode, 4 h wall clock</dd></div>
+  <div class="fact"><dt>Scoring</dt><dd>Success 0/1 on the last episode; partial score = (items seated + success) / 6</dd></div>
+</dl>
+<div class="prose">
+<h2>What counts</h2>
+<ul>
+  <li><b>Roof:</b> both pegs in their sockets, within 3 mm in x/y and 2 mm in height, tilted at most 5°, turned at most 8°.</li>
+  <li><b>Wheels 1–4:</b> one wheel on each axle stub, axis within 8° of the axle, centre within 2.5 mm of the axle line, pushed on at least 90% of the way. Any wheel fits any axle.</li>
+  <li><b>Success:</b> all five hold at once for 1 s with both hands off the car and every part still.</li>
+  <li>An arm touching anything, a part falling off the desk or the car tipping over ends the episode as a failure.</li>
+</ul>
+<h2>Agent runs</h2>
+<p>Codex CLI driving the robot through the EFE standard service, with a clean Codex profile (no memories, no web search). 1–2 December 2026.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Run</th><th>Model · reasoning</th><th>Result</th><th>Partial</th><th>Resets</th><th>Steps (graded / total)</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>astra-02</td><td>gpt-6-astra · xhigh</td><td class="ok">Success</td><td>1.00</td><td>14</td><td>14,906 / 77,885</td><td>2 h 58 m</td></tr>
+<tr><td>astra-03</td><td>gpt-6-astra · high</td><td class="ok">Success</td><td>1.00</td><td>13</td><td>13,735 / 76,313</td><td>3 h 00 m</td></tr>
+<tr><td>astra-01</td><td>gpt-6-astra · xhigh, 1 h cutoff</td><td class="bad">Fail</td><td>0.00</td><td>0</td><td>0 / 0</td><td>1 h (cutoff)</td></tr>
+</tbody></table></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

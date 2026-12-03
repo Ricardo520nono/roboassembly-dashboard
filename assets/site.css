@@ -67,3 +67,24 @@ a.card:hover{transform:translateY(-2px)}
 .empty-state{border:1px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--faint);background:var(--surface)}
 footer{max-width:var(--col);margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* task + suite detail pages */
+.crumbs{font-size:13px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--ink)}
+.player{position:relative;margin-top:28px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.player .label{position:absolute;left:14px;top:14px;font:600 11px/1 var(--f-mono);letter-spacing:.06em;background:rgba(17,19,24,.72);color:#fff;padding:6px 9px;border-radius:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.fact dt{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.fact dd{margin:0;font-size:14.5px}
+.prose{max-width:70ch;color:var(--muted)}
+.prose h2{color:var(--ink);font-size:22px;letter-spacing:-.02em;margin:40px 0 10px}
+.prose ul{padding-left:20px;margin:8px 0}
+.table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+tr:last-child td{border-bottom:0}
+.ok{color:#1f7a45;font-weight:600}.bad{color:#a33a2a;font-weight:600}
+@media (prefers-color-scheme:dark){.ok{color:#53c184}.bad{color:#ef7a66}}
