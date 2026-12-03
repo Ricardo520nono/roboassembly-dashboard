@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="tasks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shoe Lacing · RoboAssembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="nav-wrap" id="site-nav"></div>
+<main>
+<div class="crumbs"><a href="../../suites/">Suites</a><span>/</span><a href="../../suites/factory/">Factory</a><span>/</span><span>Shoe Lacing</span></div>
+<h1>Shoe Lacing</h1>
+<p class="lede">Lace six eyelets in criss-cross order and leave both ends the same length.</p>
+<div class="player">
+  <video controls muted playsinline preload="metadata" poster="../../media/shoe-lacing/thumb.jpg" src="../../media/shoe-lacing/scene-check.mp4"></video>
+  <span class="label">scene check · scripted, not a robot run</span>
+</div>
+<dl class="facts">
+  <div class="fact"><dt>Robot</dt><dd>Tianji Marvin, two 7-joint arms, a Sharpa Wave hand on each</dd></div>
+  <div class="fact"><dt>Simulator</dt><dd>MuJoCo 3.4, same rig as the EFE DexHand suite</dd></div>
+  <div class="fact"><dt>Stages</dt><dd>4 checked in order</dd></div>
+  <div class="fact"><dt>Status</dt><dd>Scene built, every stage passes a scripted check; agent runs to come</dd></div>
+</dl>
+<div class="prose">
+<h2>Stages</h2>
+<ol>
+  <li>Pair 1</li>
+  <li>Pair 2</li>
+  <li>Pair 3</li>
+  <li>Even</li>
+</ol>
+<p>The video drives the parts with scripted forces, not the robot, to show that the scene and its checker work end to end.</p>
+<p><b>Simplification:</b> Lace path is placed kinematically in this check.</p>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

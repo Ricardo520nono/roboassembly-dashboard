@@ -28,11 +28,12 @@
    "tags": [
     "factory"
    ],
-   "description": "",
-   "image": null,
-   "tasks": null,
+   "description": "Eleven scenes for two dexterous hands: toy car, block circuit, music box, pendulum clock, bike chain, shoe lacing, guitar string, click pen, marble run, zip tie, spinning top.",
+   "image": "media/music-box/thumb.jpg",
+   "tasks": 11,
    "tests": null,
-   "robot": null
+   "robot": "Tianji Marvin arms with Sharpa Wave hands",
+   "href": "suites/factory/"
   },
   {
    "id": "furniture",

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="tasks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spinning Top · RoboAssembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="nav-wrap" id="site-nav"></div>
+<main>
+<div class="crumbs"><a href="../../suites/">Suites</a><span>/</span><a href="../../suites/factory/">Factory</a><span>/</span><span>Spinning Top</span></div>
+<h1>Spinning Top</h1>
+<p class="lede">Stack the tip, weight ring and cap, launch with the ripcord, and keep it spinning for 5 s.</p>
+<div class="player">
+  <video controls muted playsinline preload="metadata" poster="../../media/spinning-top/thumb.jpg" src="../../media/spinning-top/scene-check.mp4"></video>
+  <span class="label">scene check · scripted, not a robot run</span>
+</div>
+<dl class="facts">
+  <div class="fact"><dt>Robot</dt><dd>Tianji Marvin, two 7-joint arms, a Sharpa Wave hand on each</dd></div>
+  <div class="fact"><dt>Simulator</dt><dd>MuJoCo 3.4, same rig as the EFE DexHand suite</dd></div>
+  <div class="fact"><dt>Stages</dt><dd>5 checked in order</dd></div>
+  <div class="fact"><dt>Status</dt><dd>Scene built, every stage passes a scripted check; agent runs to come</dd></div>
+</dl>
+<div class="prose">
+<h2>Stages</h2>
+<ol>
+  <li>Tip</li>
+  <li>Ring</li>
+  <li>Cap</li>
+  <li>Launch</li>
+  <li>Spin 5 s</li>
+</ol>
+<p>The video drives the parts with scripted forces, not the robot, to show that the scene and its checker work end to end.</p>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
