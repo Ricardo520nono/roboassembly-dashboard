@@ -57,9 +57,9 @@
    "tags": [
     "toy"
    ],
-   "description": "Toy kits built by two dexterous hands. First task: put the roof on a toy car and push four wheels onto its axles.",
+   "description": "Toy Car Assembly has published agent runs. Explore 21 additional MuJoCo scene previews with assembly sequences and close-ups of the joints.",
    "image": "media/toy-car-assembly/thumb.jpg",
-   "tasks": 1,
+   "tasks": 22,
    "tests": 1,
    "robot": "Tianji Marvin arms with Sharpa Wave hands",
    "href": "suites/toy/"

@@ -102,3 +102,8 @@ tr:last-child td{border-bottom:0}
 .sw[aria-current="true"]{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
 .sw-hint{font-size:13px;color:var(--faint)}
 .player .label:empty{display:none}
+
+/* The toy catalogue uses four cards per row on wide screens. */
+@media (min-width:1000px){.toy-preview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.toy-preview-grid .thumb,.toy-reference video{aspect-ratio:3/2}
+.toy-inspection{width:100%;height:auto}
