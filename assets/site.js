@@ -2,6 +2,12 @@
 (function () {
   const root = document.documentElement.dataset.root || "./";
   const page = document.documentElement.dataset.page || "";
+  // every page gets the robot favicon, even one written without the <link> tags
+  if (!document.querySelector('link[rel="icon"]')) {
+    for (const [rel, href, type] of [["icon", "assets/favicon.svg", "image/svg+xml"], ["icon", "assets/favicon-32.png", "image/png"], ["apple-touch-icon", "assets/apple-touch-icon.png", ""]]) {
+      const l = document.createElement("link"); l.rel = rel; l.href = root + href; if (type) l.type = type; document.head.appendChild(l);
+    }
+  }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const NAV = [["leaderboard","Leaderboard"],["suites","Suites"],["tasks","Tasks"],["runs","Runs"],["blogs","Blogs"],["contribute","Contribute"]];
   const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#c2410c"/><circle cx="32" cy="8" r="4" fill="#fff"/><rect x="30.25" y="8" width="3.5" height="9" fill="#fff"/><rect x="12" y="17" width="40" height="30" rx="8" fill="#fff"/><rect x="6" y="26" width="5" height="12" rx="2.5" fill="#fff"/><rect x="53" y="26" width="5" height="12" rx="2.5" fill="#fff"/><circle cx="24" cy="30" r="4.5" fill="#1d2731"/><circle cx="40" cy="30" r="4.5" fill="#1d2731"/><rect x="23" y="39" width="18" height="3.5" rx="1.75" fill="#1d2731"/><rect x="20" y="49" width="24" height="8" rx="3" fill="#fff"/></svg>';
