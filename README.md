@@ -1,5 +1,7 @@
 # RoboAssembly
 
+**Website: https://jixianwu.com/roboassembly-dashboard/**
+
 Static website for RoboAssembly, an agent harness for physical assembly (NYU). Layout follows the suites page of the
 Embodied First Exam benchmark site; all content here is RoboAssembly's own and is filled in as the project grows.
 
