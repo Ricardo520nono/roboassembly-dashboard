@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="tasks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<title>Toy Car · RoboAssembly</title>
+</head>
+<body>
+<div class="nav-wrap" id="site-nav"></div>
+<main>
+<div class="kicker"><a href="../../suites/">Suites</a><span>/</span><a href="../../suite/toy/">Toy</a><span>/</span><span>Toy Car</span></div>
+<h1>Toy Car</h1>
+<p class="lede">Put the four wheels and the roof onto the toy car.</p>
+<div class="player">
+<video src="../../media/toy-car/demo.mp4" poster="../../media/toy-car/poster.jpg" controls muted playsinline autoplay loop preload="metadata"></video>
+<span class="tagline">demo</span>
+</div>
+<p class="caption">Scripted oracle demonstration (reads true part poses), played at 2× speed.</p>
+<section class="section"><div class="section-head"><h2>Task</h2></div>
+<table class="spec">
+<tr><th>Parts</th><td>4 wheels (upright in trays) + 1 roof</td></tr>
+<tr><th>Success</th><td>All five parts seated, no hand touching the car, car at rest</td></tr>
+<tr><th>Score</th><td>(parts seated + success) / 6</td></tr>
+<tr><th>Agent sees</th><td>RGB-D cameras + joint readings, no part poses</td></tr>
+<tr><th>Budget</th><td>4 h wall clock, 20 resets, last episode graded</td></tr>
+</table></section>
+<section class="section"><div class="section-head"><h2>Agent runs</h2><span class="count">2 runs</span></div>
+<div class="table-scroll"><table class="spec">
+<thead><tr><th>Agent</th><th>Result</th><th>Solved on</th><th>Time</th></tr></thead>
+<tr><td>Codex CLI · gpt-6-astra (xhigh)</td><td class="ok">Success · 1.0</td><td>episode 15</td><td>2 h 58 m</td></tr>
+<tr><td>Codex CLI · gpt-6-astra (high)</td><td class="ok">Success · 1.0</td><td>episode 14</td><td>3 h 00 m</td></tr>
+</table></div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
