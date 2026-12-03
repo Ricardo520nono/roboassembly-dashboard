@@ -1,20 +1,12 @@
-# RoboAssembly dashboard
+# RoboAssembly
 
-Static encrypted dashboard hosted on GitHub Pages. No account sign-in is needed.
-Obtain the access password from the project owner.
+Static website for RoboAssembly, an agent harness for physical assembly (NYU). Layout follows the suites page of the
+Embodied First Exam benchmark site; all content here is RoboAssembly's own and is filled in as the project grows.
 
-This repository contains a browser unlock screen and an encrypted bundle. The
-bundle includes the dashboard, its experiment evidence, figures, and video.
-The browser derives an AES-GCM key from the supplied password using PBKDF2 and
-decrypts the bundle in memory. Passwords and decrypted content are not saved in
-localStorage or cookies. Refreshing the page locks it again.
+- `suites/` is the main page. Suites are listed in `data/suites.json` (name, section, tags, description, image,
+  tasks, tests, robot, href); empty fields show as placeholders.
+- `leaderboard/`, `tasks/`, `runs/`, `blogs/`, `contribute/` are placeholder pages.
+- `assets/site.css` and `assets/site.js` hold the shared style, nav and rendering. No build step.
 
-The public repository and ciphertext can be downloaded by anyone. Client-side
-password protection does not provide server-side authorization, revocation, or
-protection against password guessing. Anyone with the password can save and
-share the decrypted content. Do not use this repository for confidential data.
-
-Only the deployable encrypted output belongs here. Unencrypted source, build
-credentials, source archives, and the password must stay outside this repository.
-
-Publishing uses the `main` branch root with `.nojekyll` and GitHub Pages HTTPS.
+Published by GitHub Pages from the `main` branch root (`.nojekyll`).
+Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000/suites/.
