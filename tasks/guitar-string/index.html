@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="tasks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guitar String and Tuning · RoboAssembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="nav-wrap" id="site-nav"></div>
+<main>
+<div class="crumbs"><a href="../../suites/">Suites</a><span>/</span><a href="../../suites/factory/">Factory</a><span>/</span><span>Guitar String and Tuning</span></div>
+<h1>Guitar String and Tuning</h1>
+<p class="lede">Hook the string at the bridge, thread it through the tuning peg, and wind it up to 82.4 Hz (low E).</p>
+<div class="player">
+  <video controls muted playsinline preload="metadata" poster="../../media/guitar-string/thumb.jpg" src="../../media/guitar-string/scene-check.mp4"></video>
+  <span class="label">scene check · scripted, not a robot run</span>
+</div>
+<dl class="facts">
+  <div class="fact"><dt>Robot</dt><dd>Tianji Marvin, two 7-joint arms, a Sharpa Wave hand on each</dd></div>
+  <div class="fact"><dt>Simulator</dt><dd>MuJoCo 3.4, same rig as the EFE DexHand suite</dd></div>
+  <div class="fact"><dt>Stages</dt><dd>4 checked in order</dd></div>
+  <div class="fact"><dt>Status</dt><dd>Scene built, every stage passes a scripted check; agent runs to come</dd></div>
+</dl>
+<div class="prose">
+<h2>Stages</h2>
+<ol>
+  <li>Bridge</li>
+  <li>Peg hole</li>
+  <li>Wound</li>
+  <li>In tune</li>
+</ol>
+<p>The video drives the parts with scripted forces, not the robot, to show that the scene and its checker work end to end.</p>
+<p><b>Simplification:</b> Winding is modelled as a slide along the string line with drawn wraps; audio is synthesized at the simulated pitch.</p>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
