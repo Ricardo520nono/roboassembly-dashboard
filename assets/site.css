@@ -88,3 +88,9 @@ th{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;c
 tr:last-child td{border-bottom:0}
 .ok{color:#1f7a45;font-weight:600}.bad{color:#a33a2a;font-weight:600}
 @media (prefers-color-scheme:dark){.ok{color:#53c184}.bad{color:#ef7a66}}
+.run-row{cursor:pointer}
+.run-row:hover td{background:var(--bg)}
+.run-row[aria-current="true"] td{background:var(--accent-soft)}
+.run-row[aria-current="true"] td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.run-row .play{display:inline-block;width:1.2em;color:var(--faint);font-size:11px}
+.run-row[aria-current="true"] .play{color:var(--accent)}
