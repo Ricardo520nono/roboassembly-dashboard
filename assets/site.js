@@ -17,7 +17,7 @@
   if (nav) nav.innerHTML = `<nav class="nav" aria-label="Main">
       <a class="brand" href="${root}">${LOGO}<span>RoboAssembly</span></a>
       <div class="links">${NAV.map(([k, l]) => `<a href="${root}${k}/"${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>
-      <a class="icon-btn" href="https://github.com/Ricardo520nono/roboassembly-dashboard" aria-label="GitHub repository">${GH}</a>
+      <a class="icon-btn" href="https://github.com/jingz6676/RoboAssembly/tree/website" aria-label="GitHub repository">${GH}</a>
     </nav>`;
   const foot = document.getElementById("site-footer");
   if (foot) foot.textContent = "RoboAssembly · NYU · agent harness for physical assembly";
