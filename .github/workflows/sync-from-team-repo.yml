@@ -1,0 +1,60 @@
+# Publishes jixianwu.com/roboassembly-dashboard from the team repo's `website` branch.
+# Source of truth: https://github.com/jingz6676/RoboAssembly/tree/website  (edit there, not here).
+# Needs repo secret TEAM_REPO_TOKEN (can read jingz6676/RoboAssembly) and Pages source = "GitHub Actions".
+name: Publish site from team repo
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check token
+        id: tok
+        env:
+          T: ${{ secrets.TEAM_REPO_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "TEAM_REPO_TOKEN not set, skipping"; fi
+      - name: Latest website commit
+        if: steps.tok.outputs.ok
+        id: head
+        env:
+          GH_TOKEN: ${{ secrets.TEAM_REPO_TOKEN }}
+        run: |
+          sha=$(gh api repos/jingz6676/RoboAssembly/commits/website --jq .sha)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "team website @ $sha"
+      - name: Skip if already published
+        if: steps.tok.outputs.ok
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: .published
+          key: published-${{ steps.head.outputs.sha }}
+      - uses: actions/checkout@v4
+        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        with:
+          repository: jingz6676/RoboAssembly
+          ref: website
+          token: ${{ secrets.TEAM_REPO_TOKEN }}
+          path: site
+      - name: Mark published
+        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        run: mkdir -p .published && echo "${{ steps.head.outputs.sha }}" > .published/sha && rm -rf site/.git site/.github
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')

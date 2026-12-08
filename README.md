@@ -1,5 +1,9 @@
 # RoboAssembly
 
+> **Moved.** The site source now lives on the `website` branch of https://github.com/jingz6676/RoboAssembly — edit there.
+> This repo only publishes it: `.github/workflows/sync-from-team-repo.yml` pulls that branch every ~10 min
+> (or on manual run) and deploys it to jixianwu.com/roboassembly-dashboard. Changes made here are not published.
+
 **Website: https://jixianwu.com/roboassembly-dashboard/**
 
 Static website for RoboAssembly, an agent harness for physical assembly (NYU). Layout follows the suites page of the
