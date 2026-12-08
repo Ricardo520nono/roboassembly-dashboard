@@ -1,32 +1,31 @@
-# Publishes jixianwu.com/roboassembly-dashboard from the team repo's `website` branch.
-# Source of truth: https://github.com/jingz6676/RoboAssembly/tree/website  (edit there, not here).
-# Needs repo secret TEAM_REPO_TOKEN (can read jingz6676/RoboAssembly) and Pages source = "GitHub Actions".
+# Publishes https://jixianwu.com/roboassembly-dashboard/ from the team repo's `website` branch.
+# Source of truth: https://github.com/jingz6676/RoboAssembly/tree/website (edit there, not here).
 name: Publish site from team repo
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [publish-website]
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
-  publish:
+  check_and_stage:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    environment: team-sync
+    outputs:
+      should_deploy: ${{ steps.decide.outputs.should_deploy }}
+      sha: ${{ steps.head.outputs.sha }}
     steps:
-      - name: Check token
-        id: tok
-        env:
-          T: ${{ secrets.TEAM_REPO_TOKEN }}
-        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "TEAM_REPO_TOKEN not set, skipping"; fi
       - name: Latest website commit
-        if: steps.tok.outputs.ok
         id: head
         env:
           GH_TOKEN: ${{ secrets.TEAM_REPO_TOKEN }}
@@ -34,27 +33,65 @@ jobs:
           sha=$(gh api repos/jingz6676/RoboAssembly/commits/website --jq .sha)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "team website @ $sha"
-      - name: Skip if already published
-        if: steps.tok.outputs.ok
+
+      - name: Lookup published cache
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .published
-          key: published-${{ steps.head.outputs.sha }}
-      - uses: actions/checkout@v4
-        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+          key: published-v2-${{ steps.head.outputs.sha }}
+          lookup-only: true
+
+      - name: Decide whether to deploy
+        id: decide
+        run: |
+          if [ "${{ steps.cache.outputs.cache-hit }}" != "true" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Already published ${{ steps.head.outputs.sha }}, skipping."
+          fi
+
+      - name: Checkout team website branch
+        if: steps.decide.outputs.should_deploy == 'true'
+        uses: actions/checkout@v4
         with:
           repository: jingz6676/RoboAssembly
-          ref: website
+          ref: ${{ steps.head.outputs.sha }}
           token: ${{ secrets.TEAM_REPO_TOKEN }}
           path: site
-      - name: Mark published
-        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
-        run: mkdir -p .published && echo "${{ steps.head.outputs.sha }}" > .published/sha && rm -rf site/.git site/.github
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+
+      - name: Strip internal files
+        if: steps.decide.outputs.should_deploy == 'true'
+        run: rm -rf site/.git site/.github site/HANDOFF*.md
+
+      - name: Upload Pages artifact
+        if: steps.decide.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: check_and_stage
+    if: needs.check_and_stage.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
         id: deploy
-        if: steps.tok.outputs.ok && (steps.cache.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        uses: actions/deploy-pages@v4
+
+      - name: Record published SHA
+        continue-on-error: true
+        run: |
+          mkdir -p .published
+          echo "${{ needs.check_and_stage.outputs.sha }}" > .published/sha
+
+      - name: Save published cache
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .published
+          key: published-v2-${{ needs.check_and_stage.outputs.sha }}
